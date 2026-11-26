@@ -1,217 +1,309 @@
-
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123047">
-<meta name="description" content="Sheet Weight Calculator By Faisal — MS اور Stainless Steel شیٹ کا وزن اور قیمت معلوم کریں۔">
+<meta name="description" content="Faisal CNC Laser Job Cost, Sheet Weight and Quotation Calculator">
 <link rel="manifest" href="manifest.json">
-<title>Sheet Weight Calculator By Faisal</title>
-
+<title>Faisal CNC Laser Calculator</title>
 <style>
-:root{--navy:#123047;--teal:#087e8b;--bg:#f3f6f8;--ink:#172b3a;--muted:#647584;--line:#dce5ea;--white:#fff}
+:root{--navy:#123047;--teal:#087e8b;--bg:#f3f6f8;--ink:#172b3a;--muted:#647584;--line:#dce5ea;--white:#fff;--green:#087c59}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif}
-header{background:var(--navy);color:#fff;padding:24px 20px 28px;border-radius:0 0 24px 24px}
-header .en{direction:ltr;text-align:left;font-size:12px;letter-spacing:1.5px;opacity:.8}
+header{background:var(--navy);color:#fff;padding:22px 18px 27px;border-radius:0 0 24px 24px}
+header .en{direction:ltr;text-align:left;font-size:12px;letter-spacing:1.4px;opacity:.8}
 h1{font-size:23px;margin:7px 0 4px}
-header p{margin:0;font-size:13px;opacity:.82}
-main{max-width:520px;margin:-12px auto 0;padding:0 14px 28px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #1230470a}
-label{display:block;font-size:14px;font-weight:650;margin:0 0 7px}
-.field{margin-bottom:16px}
-select,input{width:100%;font:inherit;font-size:16px;padding:13px 12px;border:1px solid #cbd8df;border-radius:11px;background:#fff;color:var(--ink);outline:none}
-select:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e8b1b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{background:var(--navy);color:#fff;border-radius:17px;padding:18px;margin-bottom:14px}
-.result .small{font-size:13px;opacity:.78}
-.result .big{font-size:32px;font-weight:800;direction:ltr;text-align:right;line-height:1.35;overflow-wrap:anywhere}
-.result .unit{font-size:15px;font-weight:600}
-.result hr{border:0;border-top:1px solid #ffffff2e;margin:14px 0}
-.result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+header p{margin:0;font-size:13px;opacity:.85}
+main{max-width:650px;margin:-12px auto 0;padding:0 13px 28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 5px 18px #1230470a}
+h2{font-size:17px;margin:0 0 14px;color:var(--navy)}
+h3{font-size:14px;margin:14px 0 9px}
+.field{margin-bottom:13px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:11px 10px;border:1px solid #cbd8df;border-radius:10px;background:#fff;color:var(--ink);outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e8b1b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.small{font-size:12px;color:var(--muted);line-height:1.65}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin-bottom:13px}
+.result .big{font-size:29px;font-weight:800;direction:ltr;text-align:right;line-height:1.35;overflow-wrap:anywhere}
+.result .small{color:#dce8ee}
+.result hr{border:0;border-top:1px solid #ffffff30;margin:12px 0}
+.result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0;font-size:13px}
 .result-row strong{direction:ltr;text-align:left;overflow-wrap:anywhere}
-.price{color:#a8f0d0}
-button{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;background:var(--teal);color:white;font-size:16px}
-button:active{transform:scale(.99)}
-.note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 2px 0}
 .pill{display:inline-block;background:#e6f4f4;color:#08636c;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 20px 18px}
-@media(min-width:520px){header{border-radius:0 0 28px 28px}main{padding-left:18px;padding-right:18px}}
+button{width:100%;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:750;background:var(--teal);color:white;font-size:15px;cursor:pointer}
+button.secondary{background:#e7eef2;color:var(--navy)}
+button:active{transform:scale(.99)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hidden{display:none!important}
+.inline{display:flex;align-items:center;gap:8px}
+.inline input[type=radio],.inline input[type=checkbox]{width:auto}
+hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.summary{background:#eef7f6;border:1px solid #cce6e1;color:#174d48;border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px}
+@media(max-width:390px){.grid3{grid-template-columns:1fr 1fr}.result .big{font-size:25px}}
 </style>
 </head>
-
 <body>
 <header>
-  <div class="en">SHEET WEIGHT BY FAISAL</div>
-  <h1>فیصل شیٹ ویٹ کیلکولیٹر</h1>
-  <p>MS اور Stainless Steel شیٹ کا وزن اور قیمت معلوم کریں</p>
+ <div class="en">FAISAL CNC LASER CALCULATOR</div>
+ <h1>فیصل CNC لیزر کیلکولیٹر</h1>
+ <p>شیٹ وزن، میٹیریل لاگت، کٹنگ ٹائم اور کسٹمر کوٹیشن</p>
 </header>
-
 <main>
-  <section class="panel">
-    <div class="field">
-      <label for="material">میٹیریل منتخب کریں</label>
-      <select id="material">
-        <option value="MS">MS — Mild Steel</option>
-        <option value="SS304">Stainless Steel 304</option>
-        <option value="SS316">Stainless Steel 316</option>
-        <option value="SS430">Stainless Steel 430</option>
-      </select>
-    </div>
+<section class="panel">
+ <h2>1۔ میٹیریل اور وزن (Material & Weight)</h2>
+ <div class="field"><label for="material">میٹیریل منتخب کریں</label>
+ <select id="material">
+  <option value="MS">MS — Mild Steel</option><option value="SS304">Stainless Steel 304</option>
+  <option value="SS316">Stainless Steel 316</option><option value="SS430">Stainless Steel 430</option>
+  <option value="AL">Aluminum</option><option value="CU">Copper</option>
+ </select></div>
+ <div class="grid">
+  <div class="field"><label for="thickness">موٹائی (mm)</label><input id="thickness" type="number" min="0" step="any" value="2"></div>
+  <div class="field"><label for="count">شیٹس / پیسز کی تعداد</label><input id="count" type="number" min="1" step="1" value="1"></div>
+ </div>
+ <div class="field">
+  <label>رقبہ درج کرنے کا طریقہ</label>
+  <div class="inline"><label class="inline"><input type="radio" name="areaMode" value="direct" checked> براہِ راست رقبہ</label>
+  <label class="inline"><input type="radio" name="areaMode" value="dimensions"> چوڑائی × اونچائی</label></div>
+ </div>
+ <div id="directArea" class="field"><label for="area">CorelDRAW نیٹ ایریا / شیٹ ایریا (مربع فٹ)</label><input id="area" type="number" min="0" step="any" value="25">
+ <p class="small">وزن کے لیے وہی نیٹ ایریا درج کریں جس کے وزن کا حساب مطلوب ہو۔</p></div>
+ <div id="dimensionArea" class="hidden">
+  <div class="grid">
+   <div class="field"><label for="width">چوڑائی</label><input id="width" type="number" min="0" step="any" value="4"></div>
+   <div class="field"><label for="height">اونچائی / لمبائی</label><input id="height" type="number" min="0" step="any" value="10"></div>
+  </div>
+  <div class="field"><label for="dimensionUnit">پیمائش کی اکائی</label><select id="dimensionUnit"><option value="ft">Feet</option><option value="in">Inches</option><option value="mm">Millimeters</option><option value="cm">Centimeters</option><option value="m">Meters</option></select></div>
+  <div class="summary">حساب شدہ رقبہ: <strong id="computedArea">40.000 ft²</strong></div>
+ </div>
+ <hr class="sep">
+ <div class="field"><label for="materialRate">میٹیریل ریٹ (روپے فی کلو)</label><input id="materialRate" type="number" min="0" step="any" value="0"></div>
+ <div class="result">
+  <div class="small">تمام شیٹس / پیسز کا مجموعی وزن</div><div class="big"><span id="totalWeight">0.000</span> <span style="font-size:15px">kg</span></div>
+  <hr>
+  <div class="result-row"><span>فی مربع فٹ وزن</span><strong><span id="perSqft">0.000</span> kg</strong></div>
+  <div class="result-row"><span>ایک شیٹ / پیس کا وزن</span><strong><span id="oneWeight">0.000</span> kg</strong></div>
+  <div class="result-row"><span>تمام شیٹس کا وزن</span><strong><span id="allWeight">0.000</span> kg</strong></div>
+  <hr>
+  <div class="result-row"><span>ایک شیٹ / پیس کی میٹیریل قیمت</span><strong>Rs <span id="oneMaterialCost">0.00</span></strong></div>
+  <div class="result-row"><span>کل میٹیریل قیمت</span><strong>Rs <span id="allMaterialCost">0.00</span></strong></div>
+ </div>
+ <p class="small">موجودہ MS، SS304، SS316 اور SS430 کے اصل عوامل برقرار ہیں۔ Aluminum اور Copper کے عوامل عام کثافت کی بنیاد پر ابتدائی اندازے ہیں؛ اصل گریڈ کے مطابق درست کریں۔</p>
+</section>
 
-    <div class="grid">
-      <div class="field">
-        <label for="thickness">موٹائی (mm)</label>
-        <input id="thickness" type="number" min="0" step="any" value="2" inputmode="decimal">
-      </div>
+<section class="panel">
+ <h2>2۔ کٹنگ کی معلومات (Cutting Details)</h2>
+ <div class="grid">
+  <div class="field"><label for="cutLength">کل کٹنگ لینتھ (میٹر)</label><input id="cutLength" type="number" min="0" step="any" value="0"></div>
+  <div class="field"><label for="speedMode">اسپیڈ کا طریقہ</label><select id="speedMode"><option value="saved">محفوظ اسپیڈ</option><option value="manual">دستی اسپیڈ</option></select></div>
+ </div>
+ <div class="grid">
+  <div class="field"><label for="speed">کٹنگ اسپیڈ (میٹر فی منٹ)</label><input id="speed" type="number" min="0" step="any" value="4"></div>
+  <div class="field"><label for="savedSpeedInfo">منتخب محفوظ اسپیڈ</label><input id="savedSpeedInfo" type="text" readonly value="MS / 14 Gauge: 4 m/min"></div>
+ </div>
+ <div class="summary">
+  تخمینی کٹنگ ٹائم: <strong id="cutMinutes">0.00 منٹ</strong>
+  <br>یعنی: <strong id="cutTime">0 گھنٹے 0 منٹ</strong>
+ </div>
+ <p class="small">اسپیڈ میٹیریل اور موٹائی کے مطابق محفوظ کی جا سکتی ہے۔ دستی اسپیڈ منتخب کرنے پر صرف موجودہ جاب کے لیے رفتار تبدیل ہوگی۔ یہ سیدھی مسلسل کٹنگ کا تخمینہ ہے؛ piercing time شامل نہیں۔</p>
+</section>
 
-      <div class="field">
-        <label for="area">رقبہ (مربع فٹ)</label>
-        <input id="area" type="number" min="0" step="any" value="25" inputmode="decimal">
-      </div>
-    </div>
+<section class="panel">
+ <h2>3۔ مشین کے اخراجات اور اسپیڈ سیٹنگز (Settings)</h2>
+ <h3>ماہانہ مستقل اخراجات</h3>
+ <div class="grid">
+  <div class="field"><label for="fixedMonthly">ماہانہ مستقل اخراجات (روپے)</label><input id="fixedMonthly" type="number" min="0" step="any" value="334666.67"></div>
+  <div class="field"><label for="monthlyHours">ماہانہ اصل کٹنگ گھنٹے</label><input id="monthlyHours" type="number" min="1" step="any" value="156"></div>
+ </div>
+ <h3>فی گھنٹہ متغیر اخراجات</h3>
+ <div class="grid">
+  <div class="field"><label for="electricHour">بجلی روپے / گھنٹہ</label><input id="electricHour" type="number" min="0" step="any" value="300"></div>
+  <div class="field"><label for="gasHour">گیس روپے / گھنٹہ</label><input id="gasHour" type="number" min="0" step="any" value="60"></div>
+ </div>
+ <div class="summary">
+  مستقل خرچ فی گھنٹہ: <strong id="fixedHourDisplay">Rs 2,145.30</strong><br>
+  مشین کا آپریٹنگ خرچ فی گھنٹہ: <strong id="operatingHourDisplay">Rs 2,505.30</strong>
+ </div>
+ <hr class="sep">
+ <h3>میٹیریل / موٹائی کے مطابق محفوظ اسپیڈ</h3>
+ <div class="grid">
+  <div class="field"><label for="speedMaterial">میٹیریل</label><select id="speedMaterial"><option>MS</option><option>SS304</option><option>SS316</option><option>SS430</option><option>AL</option><option>CU</option></select></div>
+  <div class="field"><label for="speedThickness">موٹائی (mm)</label><input id="speedThickness" type="number" min="0" step="any" value="2"></div>
+ </div>
+ <div class="grid">
+  <div class="field"><label for="speedValue">اسپیڈ (میٹر فی منٹ)</label><input id="speedValue" type="number" min="0" step="any" value="4"></div>
+  <div class="field" style="display:flex;align-items:end"><button id="saveSpeed" type="button">اسپیڈ محفوظ کریں</button></div>
+ </div>
+ <p class="small">ابتدائی محفوظ اندراج: MS، 14 Gauge (تقریباً 2.0 mm)، 4 m/min۔ باقی رفتاریں اپنی مشین کے تجرباتی ڈیٹا سے درج کریں۔</p>
+ <button id="saveSettings" class="secondary" type="button">تمام اخراجات کی سیٹنگز محفوظ کریں</button>
+</section>
 
-    <div class="field">
-      <label for="count">شیٹس کی تعداد</label>
-      <input id="count" type="number" min="1" step="1" value="1" inputmode="numeric">
-    </div>
+<section class="panel">
+ <h2>4۔ کٹنگ چارج (Cutting Cost)</h2>
+ <div class="field"><label for="costMethod">کٹنگ چارج کا طریقہ منتخب کریں</label><select id="costMethod"><option value="hourly">فی گھنٹہ (Hourly)</option><option value="meter">فی رننگ میٹر (Per Meter)</option></select></div>
+ <div id="hourlyBlock" class="field">
+  <label>مشین کا آپریٹنگ ریٹ فی گھنٹہ</label><div class="summary" id="hourlyRateDisplay">Rs 2,505.30 / hour</div>
+  <p class="small">یہ آپریٹنگ خرچ ہے، منافع نیچے الگ شامل ہوگا۔</p>
+ </div>
+ <div id="meterBlock" class="field hidden">
+  <label for="meterRate">فی رننگ میٹر کٹنگ ریٹ (روپے)</label><input id="meterRate" type="number" min="0" step="any" value="0">
+  <p class="small">یہ ریٹ آپ خود درج کریں۔ اسے Hourly method کے ساتھ بیک وقت جمع نہیں کیا جائے گا۔</p>
+ </div>
+ <div class="summary">اس جاب کی کٹنگ لاگت: <strong id="cuttingCost">Rs 0.00</strong></div>
+</section>
 
-    <div class="field" style="margin-bottom:0">
-      <label for="rate">فی کلو ریٹ (روپے)</label>
-      <input id="rate" type="number" min="0" step="any" value="0"
-             inputmode="decimal" placeholder="مثلاً 250">
-    </div>
-  </section>
-
-  <section class="result" aria-live="polite">
-    <div class="small">تمام شیٹس کا مجموعی وزن</div>
-    <div class="big"><span id="total">36.465</span> <span class="unit">kg</span></div>
-
-    <hr>
-
-    <div class="result-row">
-      <span>ایک شیٹ کا وزن</span>
-      <strong><span id="one">36.465</span> kg</strong>
-    </div>
-
-    <div class="result-row">
-      <span>فی مربع فٹ وزن</span>
-      <strong><span id="per">1.459</span> kg</strong>
-    </div>
-
-    <div class="result-row">
-      <span>منتخب میٹیریل</span>
-      <span class="pill" id="grade">MS</span>
-    </div>
-
-    <hr>
-
-    <div class="small">قیمت کا حساب</div>
-
-    <div class="result-row">
-      <span>فی کلو ریٹ</span>
-      <strong>Rs <span id="rateDisplay">0.00</span></strong>
-    </div>
-
-    <div class="result-row">
-      <span>ایک شیٹ کی قیمت</span>
-      <strong class="price">Rs <span id="oneCost">0.00</span></strong>
-    </div>
-
-    <div class="result-row">
-      <span>تمام شیٹس کی قیمت</span>
-      <strong class="price">Rs <span id="totalCost">0.00</span></strong>
-    </div>
-  </section>
-
-  <section class="panel">
-    <button id="reset" type="button">ڈیفالٹ اعداد بحال کریں</button>
-    <p class="note">
-      وزن کا فارمولا: رقبہ (ft²) × موٹائی (mm) × میٹیریل فیکٹر۔
-      قیمت = وزن (kg) × فی کلو ریٹ۔
-      نتیجہ نظریاتی وزن ہے؛ اصل وزن میں گریڈ، حقیقی موٹائی اور
-      مینوفیکچرنگ ٹالرنس کے باعث معمولی فرق ہو سکتا ہے۔
-    </p>
-  </section>
+<section class="panel">
+ <h2>5۔ منافع اور کسٹمر کوٹیشن (Quotation)</h2>
+ <div class="grid">
+  <div class="field"><label for="extraCost">دیگر اخراجات (روپے)</label><input id="extraCost" type="number" min="0" step="any" value="0"></div>
+  <div class="field"><label for="profitPercent">منافع (%)</label><input id="profitPercent" type="number" min="0" step="any" value="0"></div>
+ </div>
+ <div class="result">
+  <div class="small">گاہک کو دینے کی حتمی قیمت</div><div class="big">Rs <span id="finalPrice">0.00</span></div>
+  <hr>
+  <div class="result-row"><span>کل میٹیریل لاگت</span><strong>Rs <span id="qMaterial">0.00</span></strong></div>
+  <div class="result-row"><span>کل کٹنگ لاگت</span><strong>Rs <span id="qCutting">0.00</span></strong></div>
+  <div class="result-row"><span>دیگر اخراجات</span><strong>Rs <span id="qExtra">0.00</span></strong></div>
+  <div class="result-row"><span>منافع</span><strong>Rs <span id="qProfit">0.00</span></strong></div>
+  <div class="result-row"><span>کٹنگ وقت</span><strong><span id="qTime">0.00</span> منٹ</strong></div>
+ </div>
+ <div class="field"><label for="customerName">گاہک کا نام (اختیاری)</label><input id="customerName" type="text" placeholder="Customer name"></div>
+ <div class="field"><label for="jobNotes">کام کی تفصیل (اختیاری)</label><textarea id="jobNotes" rows="2" placeholder="مثلاً MS 14 Gauge decorative panel"></textarea></div>
+ <div class="actions"><button id="copyQuote" type="button">کوٹیشن کاپی کریں</button><button id="reset" class="secondary" type="button">ڈیفالٹ بحال کریں</button></div>
+ <p id="copyStatus" class="small" aria-live="polite"></p>
+</section>
 </main>
-
-<footer>Offline calculation BY FAISAL • No ads • No account required</footer>
-
+<footer>FAISAL CNC LASER CALCULATOR • Offline Ready • Settings saved on this device</footer>
 <script>
-const factors = {
-  MS: 0.7293,
-  SS304: 0.7432,
-  SS316: 0.7432,
-  SS430: 0.7154
-};
-
-const material = document.getElementById('material');
-const thickness = document.getElementById('thickness');
-const area = document.getElementById('area');
-const count = document.getElementById('count');
-const rate = document.getElementById('rate');
-
-const fmt = n => Number.isFinite(n)
-  ? n.toLocaleString('en-US', {
-      minimumFractionDigits: 3,
-      maximumFractionDigits: 3
-    })
-  : '—';
-
-const money = n => Number.isFinite(n)
-  ? n.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    })
-  : '—';
-
-function calc() {
-  const t = Math.max(0, Number(thickness.value) || 0);
-  const a = Math.max(0, Number(area.value) || 0);
-  const c = Math.max(0, Math.floor(Number(count.value) || 0));
-  const r = Math.max(0, Number(rate.value) || 0);
-  const f = factors[material.value] || factors.MS;
-
-  const per = t * f;
-  const one = per * a;
-  const total = one * c;
-
-  const oneCost = one * r;
-  const totalCost = total * r;
-
-  document.getElementById('per').textContent = fmt(per);
-  document.getElementById('one').textContent = fmt(one);
-  document.getElementById('total').textContent = fmt(total);
-
-  document.getElementById('grade').textContent =
-    material.options[material.selectedIndex].text;
-
-  document.getElementById('rateDisplay').textContent = money(r);
-  document.getElementById('oneCost').textContent = money(oneCost);
-  document.getElementById('totalCost').textContent = money(totalCost);
+'use strict';
+const $ = id => document.getElementById(id);
+const factors = {MS:0.7293,SS304:0.7432,SS316:0.7432,SS430:0.7154,AL:0.2508,CU:0.8320};
+const labels = {MS:'MS',SS304:'SS304',SS316:'SS316',SS430:'SS430',AL:'Aluminum',CU:'Copper'};
+const defaults = {fixedMonthly:334666.67,monthlyHours:156,electricHour:300,gasHour:60,meterRate:0,profitPercent:0};
+const storageKey='faisalCncCalculatorSettingsV1';
+let speedTable = {'MS|2':4};
+let settings = {...defaults};
+const num = id => Math.max(0, Number($(id).value)||0);
+const money = n => Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const fmt = (n,d=3) => Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function loadSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  settings={...defaults,...(saved.settings||{})};
+  speedTable={...speedTable,...(saved.speedTable||{})};
+ }catch(e){}
+ ['fixedMonthly','monthlyHours','electricHour','gasHour','meterRate','profitPercent'].forEach(id=>$(id).value=settings[id]);
 }
-
-[material, thickness, area, count, rate].forEach(el => {
-  el.addEventListener('input', calc);
-  el.addEventListener('change', calc);
+function saveAll(){
+ settings={fixedMonthly:num('fixedMonthly'),monthlyHours:Math.max(1,num('monthlyHours')),electricHour:num('electricHour'),gasHour:num('gasHour'),meterRate:num('meterRate'),profitPercent:num('profitPercent')};
+ localStorage.setItem(storageKey,JSON.stringify({settings,speedTable}));
+}
+function getArea(){
+ if(document.querySelector('input[name="areaMode"]:checked').value==='direct') return num('area');
+ const factorsToFt={ft:1,in:1/12,mm:1/304.8,cm:1/30.48,m:3.280839895};
+ const f=factorsToFt[$('dimensionUnit').value]||1;
+ const a=num('width')*f, b=num('height')*f;
+ return a*b;
+}
+function getOperatingHourly(){
+ const hours=Math.max(1,num('monthlyHours'));
+ return num('fixedMonthly')/hours+num('electricHour')+num('gasHour');
+}
+function speedKey(material,thickness){return material+'|'+String(Number(thickness));}
+function updateSpeed(){
+ const material=$('material').value, thickness=num('thickness'), key=speedKey(material,thickness);
+ const saved=speedTable[key];
+ if($('speedMode').value==='saved'){
+  $('speed').value=saved!==undefined?saved:0;
+  $('speed').readOnly=true;
+  $('savedSpeedInfo').value=saved!==undefined?`${labels[material]} / ${thickness} mm: ${saved} m/min`:'اس موٹائی کی اسپیڈ محفوظ نہیں؛ Settings میں درج کریں';
+ }else{
+  $('speed').readOnly=false;
+  $('savedSpeedInfo').value='دستی اسپیڈ — صرف موجودہ جاب';
+ }
+}
+function calc(){
+ const material=$('material').value, t=num('thickness'), area=getArea(), count=Math.floor(num('count'));
+ const f=factors[material]||factors.MS, per=t*f, one=per*area, total=one*count, rate=num('materialRate');
+ const oneCost=one*rate, totalMaterial=total*rate;
+ const opHour=getOperatingHourly();
+ const length=num('cutLength'), speed=num('speed');
+ const minutes=speed>0?length/speed:0;
+ const cutCost=$('costMethod').value==='hourly'?(minutes/60)*opHour:length*num('meterRate');
+ const extra=num('extraCost'), profitPct=num('profitPercent');
+ const base=totalMaterial+cutCost+extra, profit=base*profitPct/100, final=base+profit;
+ $('computedArea').textContent=fmt(area)+' ft²';
+ $('perSqft').textContent=fmt(per);$('oneWeight').textContent=fmt(one);$('allWeight').textContent=fmt(total);$('totalWeight').textContent=fmt(total);
+ $('oneMaterialCost').textContent=money(oneCost);$('allMaterialCost').textContent=money(totalMaterial);
+ $('fixedHourDisplay').textContent='Rs '+money(num('fixedMonthly')/Math.max(1,num('monthlyHours')));
+ $('operatingHourDisplay').textContent='Rs '+money(opHour);
+ $('hourlyRateDisplay').textContent='Rs '+money(opHour)+' / hour';
+ $('cutMinutes').textContent=fmt(minutes,2)+' منٹ';
+ const hrs=Math.floor(minutes/60), mins=minutes-hrs*60;
+ $('cutTime').textContent=hrs+' گھنٹے '+fmt(mins,1)+' منٹ';
+ $('cuttingCost').textContent='Rs '+money(cutCost);
+ $('qMaterial').textContent=money(totalMaterial);$('qCutting').textContent=money(cutCost);$('qExtra').textContent=money(extra);
+ $('qProfit').textContent=money(profit);$('qTime').textContent=fmt(minutes,2);$('finalPrice').textContent=money(final);
+}
+function updateMode(){
+ const dim=document.querySelector('input[name="areaMode"]:checked').value==='dimensions';
+ $('directArea').classList.toggle('hidden',dim);$('dimensionArea').classList.toggle('hidden',!dim);
+ const meter=$('costMethod').value==='meter';
+ $('meterBlock').classList.toggle('hidden',!meter);$('hourlyBlock').classList.toggle('hidden',meter);
+}
+function saveSpeed(){
+ const m=$('speedMaterial').value,t=num('speedThickness'),s=num('speedValue');
+ if(!t||!s){alert('موٹائی اور اسپیڈ صفر سے زیادہ درج کریں۔');return;}
+ speedTable[speedKey(m,t)]=s;saveAll();
+ if(m===$('material').value&&t===num('thickness')) updateSpeed();
+ alert('اسپیڈ محفوظ ہو گئی۔');
+}
+function copyQuote(){
+ const material=labels[$('material').value], t=num('thickness'), count=Math.floor(num('count'));
+ const area=getArea(), length=num('cutLength'), speed=num('speed');
+ const mins=speed>0?length/speed:0, cost=$('costMethod').value==='hourly'?(mins/60)*getOperatingHourly():length*num('meterRate');
+ const matCost=num('materialRate')*(t*(factors[$('material').value]||factors.MS)*area*count);
+ const extra=num('extraCost'), base=matCost+cost+extra, profit=base*num('profitPercent')/100;
+ const customer=$('customerName').value.trim(), notes=$('jobNotes').value.trim();
+ const lines=['CNC LASER CUTTING QUOTATION','------------------------------'];
+ if(customer) lines.push('Customer: '+customer);
+ if(notes) lines.push('Job: '+notes);
+ lines.push('Material: '+material,'Thickness: '+t+' mm','Quantity: '+count,'Area: '+fmt(area)+' sq.ft','Total cutting length: '+fmt(length)+' m','Cutting speed: '+fmt(speed)+' m/min','Estimated cutting time: '+fmt(mins,2)+' minutes','Material cost: Rs '+money(matCost),'Cutting cost: Rs '+money(cost),'Other charges: Rs '+money(extra),'Profit ('+num('profitPercent')+'%): Rs '+money(profit),'TOTAL QUOTATION: Rs '+money(base+profit));
+ const text=lines.join('\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$('copyStatus').textContent='کوٹیشن کاپی ہو گئی۔ اب WhatsApp میں پیسٹ کریں۔').catch(()=>fallbackCopy(text));}
+ else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');$('copyStatus').textContent='کوٹیشن کاپی ہو گئی۔ اب WhatsApp میں پیسٹ کریں۔';}
+ catch(e){$('copyStatus').textContent='کاپی نہیں ہو سکی؛ براہِ کرم دوبارہ کوشش کریں۔';}
+ ta.remove();
+}
+function resetAll(){
+ $('material').value='MS';$('thickness').value=2;$('count').value=1;$('area').value=25;
+ $('width').value=4;$('height').value=10;$('dimensionUnit').value='ft';$('materialRate').value=0;
+ $('cutLength').value=0;$('speedMode').value='saved';$('costMethod').value='hourly';
+ $('extraCost').value=0;$('profitPercent').value=0;$('meterRate').value=0;
+ $('customerName').value='';$('jobNotes').value='';$('copyStatus').textContent='';
+ updateMode();updateSpeed();calc();
+}
+loadSettings();
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+ el.addEventListener('input',()=>{if(['material','thickness','speedMode'].includes(el.id))updateSpeed();if(['fixedMonthly','monthlyHours','electricHour','gasHour','meterRate','profitPercent'].includes(el.id))saveAll();updateMode();calc();});
+ el.addEventListener('change',()=>{if(['material','thickness','speedMode'].includes(el.id))updateSpeed();updateMode();calc();});
 });
-
-document.getElementById('reset').addEventListener('click', () => {
-  material.value = 'MS';
-  thickness.value = '2';
-  area.value = '25';
-  count.value = '1';
-  rate.value = '0';
-  calc();
-});
-
-calc();
-
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+document.querySelectorAll('input[name="areaMode"]').forEach(el=>el.addEventListener('change',()=>{updateMode();calc();}));
+$('saveSpeed').addEventListener('click',saveSpeed);
+$('saveSettings').addEventListener('click',()=>{saveAll();calc();alert('اخراجات کی سیٹنگز محفوظ ہو گئیں۔');});
+$('copyQuote').addEventListener('click',copyQuote);
+$('reset').addEventListener('click',resetAll);
+updateMode();updateSpeed();calc();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 </script>
 </body>
