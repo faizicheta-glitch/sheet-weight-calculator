@@ -41,7 +41,103 @@ button:active{transform:scale(.99)}
 .inline{display:flex;align-items:center;gap:8px}
 .inline input[type=radio],.inline input[type=checkbox]{width:auto}
 hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+ .manual-save{
+ background:#f5f9fa;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:12px;
+ margin-bottom:13px;
+}
 .summary{background:#eef7f6;border:1px solid #cce6e1;color:#174d48;border-radius:12px;padding:12px;font-size:13px;line-height:1.7}
+ /* Settings dropdown */
+.settings-panel{
+ padding:0;
+ overflow:hidden;
+}
+
+.settings-summary{
+ list-style:none;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:16px;
+ cursor:pointer;
+ font-size:17px;
+ font-weight:750;
+ color:var(--navy);
+}
+
+.settings-summary::-webkit-details-marker{
+ display:none;
+}
+
+.settings-summary::after{
+ content:"＋";
+ font-size:20px;
+ color:var(--teal);
+}
+
+.settings-panel[open] .settings-summary::after{
+ content:"−";
+}
+
+.settings-panel[open] .settings-summary{
+ border-bottom:1px solid var(--line);
+ margin-bottom:14px;
+}
+
+.settings-panel > :not(summary){
+ margin-left:16px;
+ margin-right:16px;
+}
+
+.settings-panel > :last-child{
+ margin-bottom:16px;
+}
+
+/* Monthly fixed expenses dropdown */
+.sub-settings{
+ border:1px solid var(--line);
+ border-radius:12px;
+ margin-bottom:14px;
+ overflow:hidden;
+}
+
+.sub-summary{
+ list-style:none;
+ padding:12px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:750;
+ color:var(--navy);
+}
+
+.sub-summary::-webkit-details-marker{
+ display:none;
+}
+
+.sub-summary::after{
+ content:"＋";
+ float:left;
+ color:var(--teal);
+ font-size:18px;
+}
+
+.sub-settings[open] .sub-summary::after{
+ content:"−";
+}
+
+.sub-settings[open] .sub-summary{
+ border-bottom:1px solid var(--line);
+ margin-bottom:12px;
+}
+
+.sub-settings > h3,
+.sub-settings > .grid{
+ margin-left:12px;
+ margin-right:12px;
+}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px}
 @media(max-width:390px){.grid3{grid-template-columns:1fr 1fr}.result .big{font-size:25px}}
 </style>
@@ -112,13 +208,36 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
  <p class="small">اسپیڈ میٹیریل اور موٹائی کے مطابق محفوظ کی جا سکتی ہے۔ دستی اسپیڈ منتخب کرنے پر صرف موجودہ جاب کے لیے رفتار تبدیل ہوگی۔ یہ سیدھی مسلسل کٹنگ کا تخمینہ ہے؛ piercing time شامل نہیں۔</p>
 </section>
 
-<section class="panel">
- <h2>3۔ مشین کے اخراجات اور اسپیڈ سیٹنگز (Settings)</h2>
- <h3>ماہانہ مستقل اخراجات</h3>
- <div class="grid">
-  <div class="field"><label for="fixedMonthly">ماہانہ مستقل اخراجات (روپے)</label><input id="fixedMonthly" type="number" min="0" step="any" value="334666.67"></div>
-  <div class="field"><label for="monthlyHours">ماہانہ اصل کٹنگ گھنٹے</label><input id="monthlyHours" type="number" min="1" step="any" value="156"></div>
- </div>
+<details class="panel settings-panel" id="settingsPanel">
+
+ <summary class="settings-summary">
+  <span>3۔ مشین کے اخراجات اور اسپیڈ سیٹنگز (Settings)</span>
+  <span>تبدیلی کے لیے کھولیں</span>
+ </summary>
+
+ <details class="sub-settings">
+
+  <summary class="sub-summary">
+   ماہانہ مستقل اخراجات
+  </summary>
+
+  <h3>ماہانہ مستقل اخراجات</h3>
+
+  <div class="grid">
+
+   <div class="field">
+    <label for="fixedMonthly">ماہانہ مستقل اخراجات (روپے)</label>
+    <input id="fixedMonthly" type="number" min="0" step="any" value="334666.67">
+   </div>
+
+   <div class="field">
+    <label for="monthlyHours">ماہانہ اصل کٹنگ گھنٹے</label>
+    <input id="monthlyHours" type="number" min="1" step="any" value="156">
+   </div>
+
+  </div>
+
+ </details>
  <h3>فی گھنٹہ متغیر اخراجات</h3>
  <div class="grid">
   <div class="field"><label for="electricHour">بجلی روپے / گھنٹہ</label><input id="electricHour" type="number" min="0" step="any" value="300"></div>
@@ -138,9 +257,61 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
   <div class="field"><label for="speedValue">اسپیڈ (میٹر فی منٹ)</label><input id="speedValue" type="number" min="0" step="any" value="4"></div>
   <div class="field" style="display:flex;align-items:end"><button id="saveSpeed" type="button">اسپیڈ محفوظ کریں</button></div>
  </div>
+ <div id="manualSpeedSave" class="manual-save hidden">
+
+ <h3>دستی اسپیڈ کو محفوظ کریں</h3>
+
+ <div class="grid">
+
+  <div class="field">
+   <label for="manualSpeedMaterial">میٹیریل</label>
+
+   <select id="manualSpeedMaterial">
+    <option value="MS">MS</option>
+    <option value="SS304">SS304</option>
+    <option value="SS316">SS316</option>
+    <option value="SS430">SS430</option>
+    <option value="AL">Aluminum</option>
+    <option value="CU">Copper</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="manualSpeedThickness">موٹائی (mm)</label>
+
+   <input id="manualSpeedThickness"
+          type="number"
+          min="0"
+          step="any"
+          value="2">
+  </div>
+
+ </div>
+
+ <button id="saveManualSpeed" type="button">
+  اس میٹیریل اور موٹائی کی اسپیڈ محفوظ کریں
+ </button>
+
+ <p class="small">
+  اوپر درج دستی اسپیڈ اس میٹیریل اور موٹائی کے نام سے محفوظ ہوگی۔
+  آئندہ اسے محفوظ اسپیڈ کے طور پر استعمال کیا جا سکے گا۔
+ </p>
+
+</div>
  <p class="small">ابتدائی محفوظ اندراج: MS، 14 Gauge (تقریباً 2.0 mm)، 4 m/min۔ باقی رفتاریں اپنی مشین کے تجرباتی ڈیٹا سے درج کریں۔</p>
- <button id="saveSettings" class="secondary" type="button">تمام اخراجات کی سیٹنگز محفوظ کریں</button>
-</section>
+<button id="saveSettings" class="secondary" type="button">
+ تمام اخراجات کی سیٹنگز محفوظ کریں
+</button>
+ $('saveSettings').addEventListener('click',()=>{
+ saveAll();
+ calc();
+
+ $('settingsPanel').open=false;
+
+ alert('اخراجات اور اسپیڈ سیٹنگز محفوظ ہو گئیں۔');
+});
+
+</details>
 
 <section class="panel">
  <h2>4۔ کٹنگ چارج (Cutting Cost)</h2>
