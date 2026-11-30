@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "Faisal CNC Laser Job Cost & Quotation Calculator",
-  "short_name": "Faisal CNC Calc",
+  "short_name": "Faisal CNC",
   "description": "Sheet weight, material cost, CNC laser cutting time and quotation calculator",
   "start_url": "./index.html",
   "scope": "./",
