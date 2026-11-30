@@ -54,7 +54,14 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
  padding:0;
  overflow:hidden;
 }
-
+.manual-save{
+ background:#f5f9fa;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:12px;
+ margin-bottom:13px;
+}
+ 
 .settings-summary{
  list-style:none;
  display:flex;
@@ -201,6 +208,47 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
   <div class="field"><label for="speed">کٹنگ اسپیڈ (میٹر فی منٹ)</label><input id="speed" type="number" min="0" step="any" value="4"></div>
   <div class="field"><label for="savedSpeedInfo">منتخب محفوظ اسپیڈ</label><input id="savedSpeedInfo" type="text" readonly value="MS / 14 Gauge: 4 m/min"></div>
  </div>
+ <div id="manualSpeedSave" class="manual-save hidden">
+
+ <h3>دستی اسپیڈ کو محفوظ کریں</h3>
+
+ <div class="grid">
+
+  <div class="field">
+   <label for="manualSpeedMaterial">میٹیریل</label>
+
+   <select id="manualSpeedMaterial">
+    <option value="MS">MS</option>
+    <option value="SS304">SS304</option>
+    <option value="SS316">SS316</option>
+    <option value="SS430">SS430</option>
+    <option value="AL">Aluminum</option>
+    <option value="CU">Copper</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="manualSpeedThickness">موٹائی (mm)</label>
+
+   <input id="manualSpeedThickness"
+          type="number"
+          min="0"
+          step="any"
+          value="2">
+  </div>
+
+ </div>
+
+ <button id="saveManualSpeed" type="button">
+  اس میٹیریل اور موٹائی کی اسپیڈ محفوظ کریں
+ </button>
+
+ <p class="small">
+  اوپر درج دستی اسپیڈ اس میٹیریل اور موٹائی کے نام سے محفوظ ہوگی۔
+  آئندہ اسے محفوظ اسپیڈ کے طور پر استعمال کیا جا سکے گا۔
+ </p>
+
+</div>
  <div class="summary">
   تخمینی کٹنگ ٹائم: <strong id="cutMinutes">0.00 منٹ</strong>
   <br>یعنی: <strong id="cutTime">0 گھنٹے 0 منٹ</strong>
@@ -302,14 +350,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
 <button id="saveSettings" class="secondary" type="button">
  تمام اخراجات کی سیٹنگز محفوظ کریں
 </button>
- $('saveSettings').addEventListener('click',()=>{
- saveAll();
- calc();
-
- $('settingsPanel').open=false;
-
- alert('اخراجات اور اسپیڈ سیٹنگز محفوظ ہو گئیں۔');
-});
 
 </details>
 
@@ -386,16 +426,40 @@ function getOperatingHourly(){
 }
 function speedKey(material,thickness){return material+'|'+String(Number(thickness));}
 function updateSpeed(){
- const material=$('material').value, thickness=num('thickness'), key=speedKey(material,thickness);
+
+ const material=$('material').value;
+ const thickness=num('thickness');
+
+ const key=speedKey(material,thickness);
  const saved=speedTable[key];
+
  if($('speedMode').value==='saved'){
+
   $('speed').value=saved!==undefined?saved:0;
+
   $('speed').readOnly=true;
-  $('savedSpeedInfo').value=saved!==undefined?`${labels[material]} / ${thickness} mm: ${saved} m/min`:'اس موٹائی کی اسپیڈ محفوظ نہیں؛ Settings میں درج کریں';
+
+  $('savedSpeedInfo').value=
+   saved!==undefined
+   ?`${labels[material]} / ${thickness} mm: ${saved} m/min`
+   :'اس موٹائی کی اسپیڈ محفوظ نہیں؛ دستی اسپیڈ درج کرکے محفوظ کریں';
+
+  $('manualSpeedSave').classList.add('hidden');
+
  }else{
+
   $('speed').readOnly=false;
-  $('savedSpeedInfo').value='دستی اسپیڈ — صرف موجودہ جاب';
+
+  $('savedSpeedInfo').value='دستی اسپیڈ — موجودہ جاب';
+
+  $('manualSpeedMaterial').value=material;
+
+  $('manualSpeedThickness').value=thickness || '';
+
+  $('manualSpeedSave').classList.remove('hidden');
+
  }
+
 }
 function calc(){
  const material=$('material').value, t=num('thickness'), area=getArea(), count=Math.floor(num('count'));
@@ -433,6 +497,31 @@ function saveSpeed(){
  if(m===$('material').value&&t===num('thickness')) updateSpeed();
  alert('اسپیڈ محفوظ ہو گئی۔');
 }
+ function saveManualSpeed(){
+
+ const material=$('manualSpeedMaterial').value;
+
+ const thickness=num('manualSpeedThickness');
+
+ const speed=num('speed');
+
+ if(!thickness || !speed){
+
+  alert('موٹائی اور اسپیڈ صفر سے زیادہ درج کریں۔');
+
+  return;
+
+ }
+
+ const key=speedKey(material,thickness);
+
+ speedTable[key]=speed;
+
+ saveAll();
+
+ alert('دستی اسپیڈ کامیابی سے محفوظ ہو گئی۔');
+
+}
 function copyQuote(){
  const material=labels[$('material').value], t=num('thickness'), count=Math.floor(num('count'));
  const area=getArea(), length=num('cutLength'), speed=num('speed');
@@ -443,7 +532,18 @@ function copyQuote(){
  const lines=['CNC LASER CUTTING QUOTATION','------------------------------'];
  if(customer) lines.push('Customer: '+customer);
  if(notes) lines.push('Job: '+notes);
- lines.push('Material: '+material,'Thickness: '+t+' mm','Quantity: '+count,'Area: '+fmt(area)+' sq.ft','Total cutting length: '+fmt(length)+' m','Cutting speed: '+fmt(speed)+' m/min','Estimated cutting time: '+fmt(mins,2)+' minutes','Material cost: Rs '+money(matCost),'Cutting cost: Rs '+money(cost),'Other charges: Rs '+money(extra),'Profit ('+num('profitPercent')+'%): Rs '+money(profit),'TOTAL QUOTATION: Rs '+money(base+profit));
+ lines.push(
+ 'Material: '+material,
+ 'Thickness: '+t+' mm',
+ 'Quantity: '+count,
+ 'Area: '+fmt(area)+' sq.ft',
+ 'Estimated cutting time: '+fmt(mins,2)+' minutes',
+ 'Material cost: Rs '+money(matCost),
+ 'Cutting cost: Rs '+money(cost),
+ 'Other charges: Rs '+money(extra),
+ 'Profit ('+num('profitPercent')+'%): Rs '+money(profit),
+ 'TOTAL QUOTATION: Rs '+money(base+profit)
+);
  const text=lines.join('\n');
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$('copyStatus').textContent='کوٹیشن کاپی ہو گئی۔ اب WhatsApp میں پیسٹ کریں۔').catch(()=>fallbackCopy(text));}
  else fallbackCopy(text);
@@ -469,7 +569,15 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
 });
 document.querySelectorAll('input[name="areaMode"]').forEach(el=>el.addEventListener('change',()=>{updateMode();calc();}));
 $('saveSpeed').addEventListener('click',saveSpeed);
-$('saveSettings').addEventListener('click',()=>{saveAll();calc();alert('اخراجات کی سیٹنگز محفوظ ہو گئیں۔');});
+ $('saveManualSpeed').addEventListener('click',saveManualSpeed);
+$('saveSettings').addEventListener('click',()=>{
+ saveAll();
+ calc();
+
+ $('settingsPanel').open=false;
+
+ alert('اخراجات اور اسپیڈ سیٹنگز محفوظ ہو گئیں۔');
+});
 $('copyQuote').addEventListener('click',copyQuote);
 $('reset').addEventListener('click',resetAll);
 updateMode();updateSpeed();calc();
