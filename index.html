@@ -11,11 +11,45 @@
 :root{--navy:#123047;--teal:#087e8b;--bg:#f3f6f8;--ink:#172b3a;--muted:#647584;--line:#dce5ea;--white:#fff;--green:#087c59}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif}
-header{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;padding:22px 18px 27px;border-radius:0 0 24px 24px}
+header{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;padding:12px 14px 15px;border-radius:0 0 18px 18px;text-align:center}
+header .en{direction:ltr;text-align:center;font-size:17px;letter-spacing:1.1px;opacity:1;font-weight:900}
+h1{font-size:29px;font-weight:900;margin:5px 0 3px;line-height:1.35}
+header p{margin:0;font-size:12px;opacity:.82}
 header .en{direction:ltr;text-align:left;font-size:12px;letter-spacing:1.4px;opacity:.8}
 h1{font-size:23px;margin:7px 0 4px}
 header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:650px;margin:-12px auto 0;padding:0 13px 28px}
+main{max-width:760px;margin:-8px auto 0;padding:0 10px 24px}
+.top-actions{display:flex;justify-content:flex-start;margin:8px 0}
+.top-actions button{width:auto;padding:8px 14px;font-size:13px}
+.compact-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px}
+.area-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;align-items:end}
+.area-method{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:42px}
+.area-method label{margin:0;font-size:12px}
+.area-method input{width:auto}
+.cut-row,.cost-method-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.field{margin-bottom:8px}
+.panel{padding:13px;margin-bottom:10px}
+h2{margin-bottom:10px}
+label{font-size:12px;margin-bottom:4px}
+input,select,textarea{font-size:14px;padding:8px;border-radius:9px}
+.result{padding:13px;margin-bottom:10px}
+.result .big{font-size:27px}
+.summary{padding:9px;font-size:12px}
+.small{font-size:11px}
+@media(max-width:480px){
+.compact-grid{grid-template-columns:1.15fr 1fr .8fr;gap:6px}
+.area-row{grid-template-columns:1.2fr 1fr 1fr;gap:6px}
+.area-method{gap:4px;align-items:flex-start;flex-direction:column}
+.area-method label{font-size:11px}
+input,select{padding:8px 6px;font-size:13px}
+header .en{font-size:15px} h1{font-size:25px}
+}
+@media(max-width:350px){
+.compact-grid{grid-template-columns:1fr 1fr}
+.compact-grid .field:last-child{grid-column:span 2}
+.area-row{grid-template-columns:1fr 1fr}
+.area-method{grid-column:span 2;flex-direction:row}
+}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 5px 18px #1230470a}
 h2{font-size:17px;margin:0 0 14px;color:var(--navy)}
 h3{font-size:14px;margin:14px 0 9px}
@@ -89,50 +123,48 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
  margin-bottom:16px;
 }
 
-/* Monthly fixed expenses dropdown */
-.sub-settings{
- border:1px solid var(--line);
- border-radius:12px;
- margin-bottom:14px;
- overflow:hidden;
-}
-
-.sub-summary{
- list-style:none;
- padding:12px;
- cursor:pointer;
- font-size:14px;
- font-weight:750;
- color:var(--navy);
-}
-
-.sub-summary::-webkit-details-marker{
- display:none;
-}
-
-.sub-summary::after{
- content:"＋";
- float:left;
- color:var(--teal);
- font-size:18px;
-}
-
-.sub-settings[open] .sub-summary::after{
- content:"−";
-}
-
-.sub-settings[open] .sub-summary{
- border-bottom:1px solid var(--line);
- margin-bottom:12px;
-}
-
-.sub-settings > h3,
-.sub-settings > .grid{
- margin-left:12px;
- margin-right:12px;
-}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px}
 @media(max-width:390px){.grid3{grid-template-columns:1fr 1fr}.result .big{font-size:25px}}
+
+/* Compact layout and prominent fixed header overrides */
+header{position:sticky;top:0;z-index:100;text-align:center;padding:12px 14px 15px}
+header .en{direction:ltr;text-align:center;font-size:17px;font-weight:900;letter-spacing:1.1px;opacity:1}
+header h1{font-size:29px;font-weight:900;margin:5px 0 3px;line-height:1.35}
+header p{margin:0;font-size:12px;opacity:.82}
+main{max-width:760px;margin:-8px auto 0;padding:0 10px 24px}
+.panel{padding:13px;margin-bottom:10px}
+.field{margin-bottom:8px}
+h2{margin-bottom:10px}
+label{font-size:12px;margin-bottom:4px}
+input,select,textarea{font-size:14px;padding:8px;border-radius:9px}
+.result{padding:13px;margin-bottom:10px}
+.result .big{font-size:27px}
+.summary{padding:9px;font-size:12px}
+.small{font-size:11px}
+.compact-grid{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px}
+.area-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;align-items:end}
+.area-method{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:42px}
+.area-method label{margin:0;font-size:12px}
+.area-method input{width:auto}
+.cut-row,.cost-method-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.top-actions{display:flex;justify-content:flex-start;margin:8px 0}
+.top-actions button{width:auto;padding:8px 14px;font-size:13px}
+@media(max-width:480px){
+ .compact-grid{grid-template-columns:1.15fr 1fr .8fr;gap:6px}
+ .area-row{grid-template-columns:1.2fr 1fr 1fr;gap:6px}
+ .area-method{gap:4px;align-items:flex-start;flex-direction:column}
+ .area-method label{font-size:11px}
+ input,select{padding:8px 6px;font-size:13px}
+ header .en{font-size:15px}
+ header h1{font-size:25px}
+}
+@media(max-width:350px){
+ .compact-grid{grid-template-columns:1fr 1fr}
+ .compact-grid .field:last-child{grid-column:span 2}
+ .area-row{grid-template-columns:1fr 1fr}
+ .area-method{grid-column:span 2;flex-direction:row}
+}
+
 </style>
 </head>
 <body>
@@ -142,44 +174,35 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
  <p>شیٹ وزن، میٹیریل لاگت، کٹنگ ٹائم اور کسٹمر کوٹیشن</p>
 </header>
 <main>
+<div class="top-actions"><button id="reset" class="secondary" type="button">ڈیفالٹ بحال کریں / نیا حساب</button></div>
 <section class="panel">
  <h2>1۔ میٹیریل اور وزن (Material & Weight)</h2>
- <div class="field"><label for="material">میٹیریل منتخب کریں</label>
- <select id="material">
-  <option value="MS">MS — Mild Steel</option>
-  <option value="SS304">Stainless Steel 304</option>
-  <option value="AL">Aluminum</option>
-  <option value="CU">Copper</option>
- </select></div>
- <div class="grid">
-  <div class="field" id="presetThicknessField">
-   <label for="thickness">موٹائی منتخب کریں</label>
-   <select id="thickness"></select>
-  </div>
-  <div class="field hidden" id="customThicknessField">
-   <label for="customThickness">موٹائی (mm)</label>
-   <input id="customThickness" type="number" min="0" step="any" value="2">
-  </div>
-  <div class="field"><label for="count">شیٹس / پیسز کی تعداد</label><input id="count" type="number" min="1" step="1" value="1"></div>
+ <div class="compact-grid">
+  <div class="field"><label for="material">میٹیریل</label><select id="material">
+   <option value="MS">MS — Mild Steel</option><option value="SS304">Stainless Steel 304</option>
+   <option value="AL">Aluminum</option><option value="CU">Copper</option>
+  </select></div>
+  <div class="field" id="presetThicknessField"><label for="thickness">موٹائی</label><select id="thickness"></select></div>
+  <div class="field hidden" id="customThicknessField"><label for="customThickness">موٹائی mm</label><input id="customThickness" type="number" min="0" step="any" value="2"></div>
+  <div class="field"><label for="count">تعداد</label><input id="count" type="number" min="1" step="1" value="1"></div>
  </div>
- <div class="field">
-  <label>رقبہ درج کرنے کا طریقہ</label>
-  <div class="inline"><label class="inline"><input type="radio" name="areaMode" value="direct" checked> براہِ راست رقبہ</label>
-  <label class="inline"><input type="radio" name="areaMode" value="dimensions"> چوڑائی × اونچائی</label></div>
+ <div class="area-row">
+  <div class="field"><label>رقبہ درج کرنے کا طریقہ</label><div class="area-method">
+   <label><input type="radio" name="areaMode" value="direct" checked> براہِ راست</label>
+   <label><input type="radio" name="areaMode" value="dimensions"> چوڑائی × اونچائی</label>
+  </div></div>
+  <div id="directArea" class="field"><label for="area">CorelDRAW / شیٹ ایریہ (ft²)</label><input id="area" type="number" min="0" step="any" value="25"></div>
+  <div class="field"><label for="materialRate">ریٹ فی کلو (روپے)</label><input id="materialRate" type="number" min="0" step="any" value="0"></div>
  </div>
- <div id="directArea" class="field"><label for="area">CorelDRAW نیٹ ایریا / شیٹ ایریا (مربع فٹ)</label><input id="area" type="number" min="0" step="any" value="25">
- <p class="small">وزن کے لیے وہی نیٹ ایریا درج کریں جس کے وزن کا حساب مطلوب ہو۔</p></div>
  <div id="dimensionArea" class="hidden">
-  <div class="grid">
+  <div class="grid3">
    <div class="field"><label for="width">چوڑائی</label><input id="width" type="number" min="0" step="any" value="4"></div>
    <div class="field"><label for="height">اونچائی / لمبائی</label><input id="height" type="number" min="0" step="any" value="10"></div>
+   <div class="field"><label for="dimensionUnit">اکائی</label><select id="dimensionUnit"><option value="ft">Feet</option><option value="in">Inches</option><option value="mm">Millimeters</option><option value="cm">Centimeters</option><option value="m">Meters</option></select></div>
   </div>
-  <div class="field"><label for="dimensionUnit">پیمائش کی اکائی</label><select id="dimensionUnit"><option value="ft">Feet</option><option value="in">Inches</option><option value="mm">Millimeters</option><option value="cm">Centimeters</option><option value="m">Meters</option></select></div>
   <div class="summary">حساب شدہ رقبہ: <strong id="computedArea">40.000 ft²</strong></div>
  </div>
- <hr class="sep">
- <div class="field"><label for="materialRate">میٹیریل ریٹ (روپے فی کلو)</label><input id="materialRate" type="number" min="0" step="any" value="0"></div>
- <div class="result">
+<div class="result">
   <div class="small">تمام شیٹس / پیسز کا مجموعی وزن</div><div class="big"><span id="totalWeight">0.000</span> <span style="font-size:15px">kg</span></div>
   <hr>
   <div class="result-row"><span>فی مربع فٹ وزن</span><strong><span id="perSqft">0.000</span> kg</strong></div>
@@ -189,53 +212,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
   <div class="result-row"><span>ایک شیٹ / پیس کی میٹیریل قیمت</span><strong>Rs <span id="oneMaterialCost">0.00</span></strong></div>
   <div class="result-row"><span>کل میٹیریل قیمت</span><strong>Rs <span id="allMaterialCost">0.00</span></strong></div>
  </div>
- <p class="small">MS اور SS304 کے وزن کے عوامل برقرار ہیں۔ Aluminum اور Copper کے عوامل عام کثافت کی بنیاد پر ابتدائی اندازے ہیں؛ اصل گریڈ کے مطابق درست کریں۔</p>
-</section>
-
-<section class="panel">
- <h2>2۔ کٹنگ کی معلومات (Cutting Details)</h2>
- <div class="grid">
-  <div class="field"><label for="cutLength">کل کٹنگ لینتھ (میٹر)</label><input id="cutLength" type="number" min="0" step="any" value="0"></div>
-  <div class="field"><label for="speed">کٹنگ اسپیڈ (میٹر فی منٹ)</label><input id="speed" type="number" min="0" step="any" value="4"></div>
- </div>
- <div class="field"><label for="savedSpeedInfo">اسپیڈ کی معلومات</label><input id="savedSpeedInfo" type="text" readonly value="MS / 14 Gauge: 4 m/min"></div>
- <div class="summary">
-  تخمینی کٹنگ ٹائم: <strong id="cutMinutes">0.00 منٹ</strong>
-  <br>یعنی: <strong id="cutTime">0 گھنٹے 0 منٹ</strong>
- </div>
- <p class="small">MS اور SS304 کی آکسیجن کٹنگ اسپیڈ میٹیریل اور موٹائی کے مطابق خود منتخب ہوگی۔ Aluminum اور Copper کے لیے اسپیڈ موجودہ جاب کے مطابق درج کریں۔ یہ سیدھی مسلسل کٹنگ کا تخمینہ ہے؛ piercing time شامل نہیں۔</p>
 </section>
 
 <details class="panel settings-panel" id="settingsPanel">
 
  <summary class="settings-summary">
-  <span>3۔ مشین کے اخراجات (Settings)</span>
+  <span>2۔ مشین کے اخراجات (Settings)</span>
   <span>تبدیلی کے لیے کھولیں</span>
  </summary>
-
- <details class="sub-settings">
-
-  <summary class="sub-summary">
-   ماہانہ مستقل اخراجات
-  </summary>
-
-  <h3>ماہانہ مستقل اخراجات</h3>
-
-  <div class="grid">
-
-   <div class="field">
-    <label for="fixedMonthly">ماہانہ مستقل اخراجات (روپے)</label>
-    <input id="fixedMonthly" type="number" min="0" step="any" value="334666.67">
-   </div>
-
-   <div class="field">
-    <label for="monthlyHours">ماہانہ اصل کٹنگ گھنٹے</label>
-    <input id="monthlyHours" type="number" min="1" step="any" value="156">
-   </div>
-
-  </div>
-
- </details>
+ <h3>ماہانہ مستقل اخراجات</h3>
+ <div class="grid">
+  <div class="field"><label for="fixedMonthly">ماہانہ مستقل اخراجات (روپے)</label><input id="fixedMonthly" type="number" min="0" step="any" value="334666.67"></div>
+  <div class="field"><label for="monthlyHours">ماہانہ اصل کٹنگ گھنٹے</label><input id="monthlyHours" type="number" min="1" step="any" value="156"></div>
+ </div>
  <h3>فی گھنٹہ متغیر اخراجات</h3>
  <div class="grid">
   <div class="field"><label for="electricHour">بجلی روپے / گھنٹہ</label><input id="electricHour" type="number" min="0" step="any" value="300"></div>
@@ -252,21 +241,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
 </details>
 
 <section class="panel">
- <h2>4۔ کٹنگ چارج (Cutting Cost)</h2>
- <div class="field"><label for="costMethod">کٹنگ چارج کا طریقہ منتخب کریں</label><select id="costMethod"><option value="hourly">فی گھنٹہ (Hourly)</option><option value="meter">فی رننگ میٹر (Per Meter)</option></select></div>
- <div id="hourlyBlock" class="field">
-  <label>مشین کا آپریٹنگ ریٹ فی گھنٹہ</label><div class="summary" id="hourlyRateDisplay">Rs 2,505.30 / hour</div>
-  <p class="small">یہ آپریٹنگ خرچ ہے، منافع نیچے الگ شامل ہوگا۔</p>
+ <h2>3۔ کٹنگ چارج (Cutting Cost)</h2>
+ <div class="cut-row">
+  <div class="field"><label for="cutLength">کل کٹنگ لینتھ (میٹر)</label><input id="cutLength" type="number" min="0" step="any" value="0"></div>
+  <div class="field"><label for="speed">کٹنگ اسپیڈ (میٹر فی منٹ)</label><input id="speed" type="number" min="0" step="any" value="4"></div>
  </div>
- <div id="meterBlock" class="field hidden">
-  <label for="meterRate">فی رننگ میٹر کٹنگ ریٹ (روپے)</label><input id="meterRate" type="number" min="0" step="any" value="0">
-  <p class="small">یہ ریٹ آپ خود درج کریں۔ اسے Hourly method کے ساتھ بیک وقت جمع نہیں کیا جائے گا۔</p>
+ <div class="summary">تخمینی کٹنگ ٹائم: <strong id="cutMinutes">0.00 منٹ</strong> — <strong id="cutTime">0 گھنٹے 0 منٹ</strong></div>
+ <div class="cost-method-row">
+  <div class="field"><label for="costMethod">کٹنگ چارج کا طریقہ</label><select id="costMethod"><option value="hourly">فی گھنٹہ</option><option value="meter">فی رننگ میٹر</option></select></div>
+  <div id="meterBlock" class="field hidden"><label for="meterRate">ریٹ فی میٹر (روپے)</label><input id="meterRate" type="number" min="0" step="any" value="" placeholder="13.5"></div>
+  <div id="hourlyBlock" class="field"><label>آپریٹنگ ریٹ فی گھنٹہ</label><div class="summary" id="hourlyRateDisplay">Rs 2,505.30 / hour</div></div>
  </div>
  <div class="summary">اس جاب کی کٹنگ لاگت: <strong id="cuttingCost">Rs 0.00</strong></div>
 </section>
 
 <section class="panel">
- <h2>5۔ منافع اور کسٹمر کوٹیشن (Quotation)</h2>
+ <h2>4۔ منافع اور کسٹمر کوٹیشن (Quotation)</h2>
  <div class="grid">
   <div class="field"><label for="extraCost">دیگر اخراجات (روپے)</label><input id="extraCost" type="number" min="0" step="any" value="0"></div>
   <div class="field"><label for="profitPercent">منافع (%)</label><input id="profitPercent" type="number" min="0" step="any" value="0"></div>
@@ -277,12 +267,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
   <div class="result-row"><span>کل میٹیریل لاگت</span><strong>Rs <span id="qMaterial">0.00</span></strong></div>
   <div class="result-row"><span>کل کٹنگ لاگت</span><strong>Rs <span id="qCutting">0.00</span></strong></div>
   <div class="result-row"><span>دیگر اخراجات</span><strong>Rs <span id="qExtra">0.00</span></strong></div>
+  <div class="result-row"><span>کل اخراجات (منافع کے بغیر)</span><strong>Rs <span id="qTotalCosts">0.00</span></strong></div>
   <div class="result-row"><span>منافع</span><strong>Rs <span id="qProfit">0.00</span></strong></div>
   <div class="result-row"><span>کٹنگ وقت</span><strong><span id="qTime">0.00</span> منٹ</strong></div>
  </div>
  <div class="field"><label for="customerName">گاہک کا نام (اختیاری)</label><input id="customerName" type="text" placeholder="Customer name"></div>
  <div class="field"><label for="jobNotes">کام کی تفصیل (اختیاری)</label><textarea id="jobNotes" rows="2" placeholder="مثلاً MS 14 Gauge decorative panel"></textarea></div>
- <div class="actions"><button id="copyQuote" type="button">کوٹیشن کاپی کریں</button><button id="reset" class="secondary" type="button">ڈیفالٹ بحال کریں</button></div>
+ <div><button id="copyQuote" type="button">کوٹیشن کاپی کریں</button></div>
  <p id="copyStatus" class="small" aria-live="polite"></p>
 </section>
 </main>
@@ -292,7 +283,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:2px 18px 18px
 const $ = id => document.getElementById(id);
 const factors = {MS:0.7293,SS304:0.7432,AL:0.2508,CU:0.8320};
 const labels = {MS:'MS',SS304:'SS304',AL:'Aluminum',CU:'Copper'};
-const defaults = {fixedMonthly:334666.67,monthlyHours:156,electricHour:300,gasHour:60,meterRate:0,profitPercent:0};
+const defaults = {fixedMonthly:334666.67,monthlyHours:156,electricHour:300,gasHour:60,profitPercent:0};
 const storageKey='faisalCncCalculatorSettingsV1';
 // Built-in oxygen cutting speeds. Gauge-to-mm mapping is listed in the thickness dropdown.
 const builtInSpeedTable = {
@@ -304,6 +295,7 @@ const builtInSpeedTable = {
 };
 let speedTable = {...builtInSpeedTable};
 let settings = {...defaults};
+let savedInputState = {};
 const num = id => Math.max(0, Number($(id).value)||0);
 const money = n => Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 const fmt = (n,d=3) => Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -311,13 +303,40 @@ function loadSettings(){
  try{
   const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
   settings={...defaults,...(saved.settings||{})};
+  savedInputState=saved.inputState||{};
   speedTable={...speedTable,...(saved.speedTable||{}),...builtInSpeedTable};
  }catch(e){}
- ['fixedMonthly','monthlyHours','electricHour','gasHour','meterRate','profitPercent'].forEach(id=>$(id).value=settings[id]);
+ ['fixedMonthly','monthlyHours','electricHour','gasHour','profitPercent'].forEach(id=>$(id).value=settings[id]);
 }
 function saveAll(){
- settings={fixedMonthly:num('fixedMonthly'),monthlyHours:Math.max(1,num('monthlyHours')),electricHour:num('electricHour'),gasHour:num('gasHour'),meterRate:num('meterRate'),profitPercent:num('profitPercent')};
- localStorage.setItem(storageKey,JSON.stringify({settings,speedTable}));
+ settings={fixedMonthly:num('fixedMonthly'),monthlyHours:Math.max(1,num('monthlyHours')),electricHour:num('electricHour'),gasHour:num('gasHour'),profitPercent:num('profitPercent')};
+ const previous=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  localStorage.setItem(storageKey,JSON.stringify({settings,speedTable,inputState:previous.inputState||savedInputState||{}}));
+}
+function saveCalculatorState(){
+ const state={};
+ document.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(el.type==='radio'){if(el.checked)state['radio:'+el.name]=el.value;}
+  else if(el.id && el.id!=='copyStatus')state[el.id]=el.value;
+ });
+ try{
+  const previous=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  localStorage.setItem(storageKey,JSON.stringify({...previous,settings,speedTable,inputState:state}));
+ }catch(e){}
+}
+function restoreCalculatorState(){
+ if(!savedInputState || !Object.keys(savedInputState).length)return;
+ if(savedInputState.material) $('material').value=savedInputState.material;
+ updateThicknessOptions();
+ document.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(el.type==='radio'){
+   const v=savedInputState['radio:'+el.name];
+   if(v!==undefined)el.checked=(el.value===v);
+  }else if(el.id && Object.prototype.hasOwnProperty.call(savedInputState,el.id)){
+   el.value=savedInputState[el.id];
+  }
+ });
+ updateThicknessOptions();
 }
 function getArea(){
  if(document.querySelector('input[name="areaMode"]:checked').value==='direct') return num('area');
@@ -399,12 +418,8 @@ function updateSpeed(){
  if(material==='MS'||material==='SS304'){
   $('speed').value=saved!==undefined?saved:0;
   $('speed').readOnly=true;
-  $('savedSpeedInfo').value=saved!==undefined
-   ?`${labels[material]} / ${thickness} mm — Oxygen: ${saved} m/min`
-   :'اس موٹائی کی اسپیڈ دستیاب نہیں';
  }else{
   $('speed').readOnly=false;
-  $('savedSpeedInfo').value='Aluminum / Copper: موجودہ جاب کی اسپیڈ درج کریں';
  }
 }
 
@@ -428,7 +443,7 @@ function calc(){
  const hrs=Math.floor(minutes/60), mins=minutes-hrs*60;
  $('cutTime').textContent=hrs+' گھنٹے '+fmt(mins,1)+' منٹ';
  $('cuttingCost').textContent='Rs '+money(cutCost);
- $('qMaterial').textContent=money(totalMaterial);$('qCutting').textContent=money(cutCost);$('qExtra').textContent=money(extra);
+ $('qMaterial').textContent=money(totalMaterial);$('qCutting').textContent=money(cutCost);$('qExtra').textContent=money(extra);$('qTotalCosts').textContent=money(base);
  $('qProfit').textContent=money(profit);$('qTime').textContent=fmt(minutes,2);$('finalPrice').textContent=money(final);
 }
 function updateMode(){
@@ -456,6 +471,7 @@ function copyQuote(){
  'Material cost: Rs '+money(matCost),
  'Cutting cost: Rs '+money(cost),
  'Other charges: Rs '+money(extra),
+ 'Total costs: Rs '+money(base),
  'Profit ('+num('profitPercent')+'%): Rs '+money(profit),
  'TOTAL QUOTATION: Rs '+money(base+profit)
 );
@@ -477,12 +493,14 @@ function resetAll(){
  $('count').value=1;$('area').value=25;
  $('width').value=4;$('height').value=10;$('dimensionUnit').value='ft';$('materialRate').value=0;
  $('cutLength').value=0;$('costMethod').value='hourly';
- $('extraCost').value=0;$('profitPercent').value=0;$('meterRate').value=0;
+ $('extraCost').value=0;$('profitPercent').value=0;$('meterRate').value='';
  $('customerName').value='';$('jobNotes').value='';$('copyStatus').textContent='';
  $('speed').value=4;
- updateMode();updateSpeed();calc();
+ document.querySelector('input[name="areaMode"][value="direct"]').checked=true;
+ updateMode();updateSpeed();calc();saveCalculatorState();
 }
 loadSettings();
+restoreCalculatorState();
 document.querySelectorAll('input,select,textarea').forEach(el=>{
   el.addEventListener('input',()=>{
    if(el.id==='material'){
@@ -491,7 +509,7 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
    }
    if(['thickness','customThickness'].includes(el.id))updateSpeed();
    if(['fixedMonthly','monthlyHours','electricHour','gasHour','meterRate','profitPercent'].includes(el.id))saveAll();
-   updateMode();calc();
+   updateMode();calc();saveCalculatorState();
   });
   el.addEventListener('change',()=>{
    if(el.id==='material'){
@@ -499,14 +517,15 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
     updateSpeed();
    }
    if(['thickness','customThickness'].includes(el.id))updateSpeed();
-   updateMode();calc();
+   updateMode();calc();saveCalculatorState();
   });
 });
-document.querySelectorAll('input[name="areaMode"]').forEach(el=>el.addEventListener('change',()=>{updateMode();calc();}));
+document.querySelectorAll('input[name="areaMode"]').forEach(el=>el.addEventListener('change',()=>{updateMode();calc();saveCalculatorState();}));
 $('saveSettings').addEventListener('click',()=>{
  saveAll();
  calc();
 
+ saveCalculatorState();
  $('settingsPanel').open=false;
 
  alert('اخراجات کی سیٹنگز محفوظ ہو گئیں۔');
